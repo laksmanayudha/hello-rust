@@ -1,3 +1,5 @@
+use std::collections::HashMap;
+
 fn main() {
     println!("Hello, world!");
     println!("Hello, Rust!");
@@ -75,23 +77,96 @@ fn main() {
     // println!("nilai b di luar blok: {}", b); // error
 
     // owernshipt.rs
-    let s1 = String::from("Hello, Rust");
-    let s2 = s1;
+    // let s1 = String::from("Hello, Rust");
+    // let s2 = s1;
 
-    println!("{}", s2);
+    // println!("{}", s2);
 
     // println!("{}", s1);
+
+    // let light  = TrafficLight::Yellow;
+
+    // match light {
+    //     TrafficLight::Red => {
+    //         println!("Lampu merah, berhenti!");
+    //     }
+    //     TrafficLight::Yellow => {
+    //         println!("Lampu kuning, hati - hati!");
+    //     }
+    //     TrafficLight::Green => {
+    //         println!("Lampu hijau, boleh jalan!");
+    //     }
+    //     _ => {
+    //         println!("Lampu tidak dikenali!");
+    //     }
+    // }
+
+    // let some_number = Some(5);
+    // match some_number {
+    //     Some(value) => println!("Nilai some number: {}", value),
+    //     None => println!("Tidak ada nilai"),
+    // }
+    
+    // let mut s1 = String::from("hello");
+    // s1.push_str(" world");
+    // s1.push('!');
+    // println!("s1: {}", s1);
+
+    // let s2 = String::from("Pemrograman");
+    // let s3 = String::from("Rust");
+    // let s4 = s2 + " " + &s3;
+    // // Catatan: setelah operasi diatas, s2 *pindah* dan tidak dapat digunakan lagi, s3 masi bisa digunakan
+
+    // println!("s4: {}", s4);
+
+    // // println!("s2: {}", s2);
+
+    // // Cara lain yang lebih nyaman: menggunakan format!
+    // let s5 = format!("{} {} {}", "Bahasa", "Rust", "seru");
+
+    // println!("s5: {}", s5);
+
+    let mut scores = HashMap::new();
+
+    // Insert pasangan key value ke HashMap
+    scores.insert(String::from("Blue"), 10);
+    scores.insert(String::from("Yellow"), 50);
+    println!("Scores: {:?}", scores);
+
+    // Overwrite nilai dengan key yang sama
+    scores.insert(String::from("Blue"), 25);
+    println!("Scores setelah tim Blue di-update {:?}", scores);
+
+    // Mengambil nilai berdasaran key
+    let team_name = String::from("Blue");
+
+    if let Some(score) = scores.get(&team_name) {
+        println!("Skor tim {} adalah {}", team_name, score);
+    }
+
+    // Mencoba mengambil dengan kunci yang tidak ada
+    let team_name2 = String::from("Green");
+    match scores.get(&team_name2) {
+        Some(score) => println!("Skor tim {} adalah {}", team_name2, score),
+        None => println!("Tim {} tidak ditemukan", team_name2),
+    }
 }
 
-fn sapa() {
-    println!("Selamat datang!");
-}
+// enum TrafficLight {
+//     Red,
+//     Yellow,
+//     Green
+// }
 
-fn sum(a: i32, b: i32) -> i32 {
-    return a + b;
-}
+// fn sapa() {
+//     println!("Selamat datang!");
+// }
 
-fn sum2(a: i32, b: i32) -> i32 {
-    println!("test");
-    a + b
-}
+// fn sum(a: i32, b: i32) -> i32 {
+//     return a + b;
+// }
+
+// fn sum2(a: i32, b: i32) -> i32 {
+//     println!("test");
+//     a + b
+// }
