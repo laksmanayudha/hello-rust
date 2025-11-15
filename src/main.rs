@@ -1,4 +1,8 @@
-use std::collections::HashMap;
+use std::{collections::HashMap, fs};
+use std::fmt::{Display};
+
+mod math_utils;
+mod string_utils;
 
 fn main() {
     println!("Hello, world!");
@@ -126,30 +130,36 @@ fn main() {
 
     // println!("s5: {}", s5);
 
-    let mut scores = HashMap::new();
+    // let mut scores = HashMap::new();
 
-    // Insert pasangan key value ke HashMap
-    scores.insert(String::from("Blue"), 10);
-    scores.insert(String::from("Yellow"), 50);
-    println!("Scores: {:?}", scores);
+    // // Insert pasangan key value ke HashMap
+    // scores.insert(String::from("Blue"), 10);
+    // scores.insert(String::from("Yellow"), 50);
+    // println!("Scores: {:?}", scores);
 
-    // Overwrite nilai dengan key yang sama
-    scores.insert(String::from("Blue"), 25);
-    println!("Scores setelah tim Blue di-update {:?}", scores);
+    // // Overwrite nilai dengan key yang sama
+    // scores.insert(String::from("Blue"), 25);
+    // println!("Scores setelah tim Blue di-update {:?}", scores);
 
-    // Mengambil nilai berdasaran key
-    let team_name = String::from("Blue");
+    // // Mengambil nilai berdasaran key
+    // let team_name = String::from("Blue");
 
-    if let Some(score) = scores.get(&team_name) {
-        println!("Skor tim {} adalah {}", team_name, score);
-    }
+    // if let Some(score) = scores.get(&team_name) {
+    //     println!("Skor tim {} adalah {}", team_name, score);
+    // }
 
-    // Mencoba mengambil dengan kunci yang tidak ada
-    let team_name2 = String::from("Green");
-    match scores.get(&team_name2) {
-        Some(score) => println!("Skor tim {} adalah {}", team_name2, score),
-        None => println!("Tim {} tidak ditemukan", team_name2),
-    }
+    // // Mencoba mengambil dengan kunci yang tidak ada
+    // let team_name2 = String::from("Green");
+    // match scores.get(&team_name2) {
+    //     Some(score) => println!("Skor tim {} adalah {}", team_name2, score),
+    //     None => println!("Tim {} tidak ditemukan", team_name2),
+    // }
+
+    let sum = math_utils::add(7, 5);
+    let upper = string_utils::to_uppercase("rustacean");
+
+    println!("Sum: {}", sum);
+    println!("Upper: {}", upper);
 }
 
 // enum TrafficLight {
@@ -169,4 +179,53 @@ fn main() {
 // fn sum2(a: i32, b: i32) -> i32 {
 //     println!("test");
 //     a + b
+// }
+
+// fn parse_number(s: &str) -> Result<i32, String> {
+//     let number = s.trim().parse::<i32>();
+//     match number {
+//         Ok(x) => Ok(x),
+//         Err(_) => Err("Failed to parse input".to_string())
+//     }
+// }
+
+// fn add_numbers(a: &str, b: &str) -> Result<i32, String> {
+//     let number_a = parse_number(a)?;
+//     let number_b = parse_number(b)?;
+//     Ok(number_a + number_b)
+// }
+
+// fn get_element(vec: &Vec<i32>, index: usize) -> Option<i32> {
+//     vec.get(index).copied()
+// }
+
+// struct Wrapper<T> {
+//     value: T
+// }
+
+// fn print_wrapper<T: Display>(item: Wrapper<T>) {
+//     println!("Wrapper contains: {}", item.value);
+// }
+
+// struct Pair<T> {
+//     x: T,
+//     y: T,
+// }
+
+// impl <T: PartialOrd> Pair<T> {
+//     fn compare(&self) -> &T {
+//         if self.x >= self.y {
+//             &self.x
+//         } else {
+//             &self.y
+//         }
+//     }
+// }
+
+// fn longest_str<'a>(a: &'a str, b: &'a str) -> &'a str {
+//     if a.len() >= b.len() {
+//         a
+//     } else {
+//         b
+//     }
 // }
